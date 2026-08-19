@@ -129,7 +129,7 @@ namespace NeonLite.Modules.Optimization
 
         static void Setup()
         {
-            var setting = Settings.Add(Settings.h, "Misc", "alttab", "Alt-tab Fix", "Resets button presses, etc. after alt-tabbing to prevent \"sticky keys.\"", true);
+            var setting = Settings.Add(Settings.h, "Misc", "alttab", "Alt-tab Fix", "Resets button presses, etc. after alt-tabbing to prevent \"sticky keys.\" Additionally disables background input.", true);
             active = setting.SetupForModule(Activate, static (_, after) => after);
         }
 
@@ -142,17 +142,9 @@ namespace NeonLite.Modules.Optimization
             active = activate;
         }
 
-        void OnApplicationFocus(bool hasFocus)
+        void Awake()
         {
-            if (hasFocus)
-            {
-                if (Keyboard.current != null)
-                    InputSystem.ResetDevice(Keyboard.current);
-                if (Mouse.current != null)
-                    InputSystem.ResetDevice(Mouse.current);
-                if (Gamepad.current != null)
-                    InputSystem.ResetDevice(Gamepad.current);
-            }
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.ResetAndDisableAllDevices;
         }
     }
 }
